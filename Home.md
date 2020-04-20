@@ -6,6 +6,8 @@ If you are using gradle or maven you can use [JitPack to add BlueMapAPI to your 
 Otherwise you can download the [version you want from the releases](https://github.com/BlueMap-Minecraft/BlueMapAPI/releases) and include that into your build-path, you will then also need to add the dependency [com.flowpowered/flow-math/1.0.3](https://mvnrepository.com/artifact/com.flowpowered/flow-math/1.0.3) to your build-path.
 
 ### API entry-point
+Javadoc: https://bluecolored.de/bluemapapi/
+
 The `BlueMapAPI` class has some static methods that will be your entry-point into the API:
 ```java
 // Directly getting the api
