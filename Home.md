@@ -14,24 +14,13 @@ The `BlueMapAPI` class has some static methods that will be your entry-point int
 Optional<BlueMapAPI> api = BlueMapAPI.getInstance();
 
 // Using a listener to do something as soon as the API is available
-BlueMapAPI.registerListener(new BlueMapIntegration());
-```
+BlueMapAPI.onEnable(api -> {
+   //code executed when the api got enabled
+});
 
-Create your `BlueMapAPIListener` like this:
-```java
-public class BlueMapIntegration implements BlueMapAPIListener {
-
-	@Override
-	public void onEnable(BlueMapAPI blueMapApi) {
-		// Do stuff here
-	}
-	
-	@Override
-	public void onDisable(BlueMapAPI blueMapApi) {
-		// Do stuff here
-	}
-  
-}
+BlueMapAPI.onDisable(api -> {
+   //code executed right before the api gets disabled
+});
 ```
 
 ### Using the MarkerAPI
