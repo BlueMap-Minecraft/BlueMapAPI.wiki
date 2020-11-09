@@ -10,8 +10,13 @@ Javadoc: https://bluecolored.de/bluemapapi/
 
 The `BlueMapAPI` class has some static methods that will be your entry-point into the API:
 ```java
-// Directly getting the api
-Optional<BlueMapAPI> api = BlueMapAPI.getInstance();
+// Directly getting the api (wrapped in an Optional)
+Optional<BlueMapAPI> optionalApi = BlueMapAPI.getInstance();
+
+// Directly using the API if present
+BlueMapAPI.getInstance().ifPresent(api -> {
+   //code executed when the api is enabled (skipped if the api is not enabled)
+});
 
 // Using a listener to do something as soon as the API is available
 BlueMapAPI.onEnable(api -> {
