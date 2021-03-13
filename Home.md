@@ -28,6 +28,10 @@ BlueMapAPI.onDisable(api -> {
 });
 ```
 
+**Don't** save the API instance or any other object created by the instance (MarkerAPI, MarkerSet) to a variable or so for later use!
+Always use the above methods to get the current valid API-Instance, and do everything in one go.<br>
+If you need to access the API later again, e.g. on a command or an event, use `BlueMapAPI.getInstance()` to always have the current valid API instance!
+
 ### Using the MarkerAPI
 If you want to use the MarkerAPI, you start by loading a `MakerAPI` instance:
 ```java
@@ -40,3 +44,4 @@ After creating all the markers you need to call
 markerApi.save();
 ```
 to save your changes to the `markers.json`.
+
