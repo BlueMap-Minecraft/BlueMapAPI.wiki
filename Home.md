@@ -83,7 +83,7 @@ try (FileWriter writer = new FileWriter("marker-file.json")) {
 And you can as easily load this file and create a Marker or entire MarkerSet again:
 ```java
 try (FileReader reader = new FileReader("marker-file.json")) {
-    MarkerSet markerSet = MarkerGson.INSTANCE.fromJson(reader, MarkerSet.class);
+    markerSet = MarkerGson.INSTANCE.fromJson(reader, MarkerSet.class);
 } catch (IOException ex) {
     // handle io-exception
     ex.printStackTrace();
