@@ -1,11 +1,7 @@
-### Preparations
-#### Gradle/Maven
-If you are using gradle or maven you can use [JitPack to add BlueMapAPI to your project](https://jitpack.io/#BlueMap-Minecraft/BlueMapAPI).
+## Preparations
+With Gradle or Maven you can use [JitPack to add BlueMapAPI to your project](https://jitpack.io/#BlueMap-Minecraft/BlueMapAPI).
 
-#### Manually
-Otherwise you can download the [version you want from the releases](https://github.com/BlueMap-Minecraft/BlueMapAPI/releases) and include that into your build-path, you will then also need to add the dependency [com.flowpowered/flow-math/1.0.3](https://mvnrepository.com/artifact/com.flowpowered/flow-math/1.0.3) to your build-path.
-
-### API entry-point
+## API entry-point
 Javadoc: https://bluecolored.de/bluemapapi/latest/
 
 The `BlueMapAPI` class has some static methods that will be your entry-point into the API:
@@ -28,20 +24,72 @@ BlueMapAPI.onDisable(api -> {
 });
 ```
 
-**Don't** save the API instance or any other object created by the instance (MarkerAPI, MarkerSet) to a variable or so for later use!
-Always use the above methods to get the current valid API-Instance, and do everything in one go.<br>
-If you need to access the API later again, e.g. on a command or an event, use `BlueMapAPI.getInstance()` to always have the current valid API instance!
-
-### Using the MarkerAPI
-If you want to use the MarkerAPI, you start by loading a `MakerAPI` instance:
+## Creating Map-Markers
+You can simply create any type of Marker using it's constructor:
 ```java
-MarkerAPI markerApi = api.getMarkerAPI();
+POIMarker marker = new POIMarker("My Marker", new Vector3d(20, 65, -23));
+marker.setMaxDistance(1000);
 ```
-You need to understand that each time you are calling `getMarkerAPI()` a new `MarkerAPI` instance is created and loaded!
-So only do this once and use this instance to create all you markers.
-After creating all the markers you need to call
+or using the Builder-Pattern:
 ```java
-markerApi.save();
+POIMarker marker = POIMarker.toBuilder()
+    .label("My Marker")
+    .position(20, 65, -23)
+    .maxDistance(1000)
+    .build();
 ```
-to save your changes to the `markers.json`.
+To add this marker to a map, you also need a `MarkerSet` which you can create on the same ways as you would create markers.
+And then you can just add the marker to one or more maps, like this:
+```java 
+POIMarker marker = POIMarker.toBuilder()
+        .label("My Marker")
+        .position(20, 65, -23)
+        .maxDistance(1000)
+        .build();
 
+MarkerSet markerSet = MarkerSet.builder()
+        .label("Test")
+        .build();
+
+markerSet.getMarkers()
+        .put("my-marker-id", marker);
+
+api.getWorld(player.getWorld()).ifPresent(world -> {
+    for (BlueMapMap map : world.getMaps()) {
+        map.getMarkerSets().put("my-marker-set-id", markerSet);
+    }
+});
+```
+As you can see, both: `markerSet.getMarkers()` and `map.getMarkerSets()` return a simple Java-`Map<>` that you can both modify in any way like you want
+and at any point in time.
+Modifying those Java-`Map<>`s or any `Marker` or `MarkerSet` inside, will directly modify the markers that are displayed on that map.
+
+## Persisting Markers
+Markers that you create are **not persistent!** This means as soon as BlueMap unloads, they are gone. Your plugin is supposed to re-create all Markers each time BlueMap loads. *(= each time a `BlueMapAPI.onEnable()`-Consumer gets invoked)*
+-> Your plugin is responsible for persisting it's own markers.
+
+This sounds complicated, but there is a really easy way to do this:
+
+You can easily save any Marker or entire MarkerSet (including all markers) to a file like this:
+```java
+try (FileWriter writer = new FileWriter("marker-file.json")) {
+    MarkerGson.INSTANCE.toJson(markerSet, writer);
+} catch (IOException ex) {
+    // handle io-exception
+    ex.printStackTrace();
+}
+```
+
+And you can as easily load this file and create a Marker or entire MarkerSet again:
+```java
+try (FileReader reader = new FileReader("marker-file.json")) {
+    MarkerSet markerSet = MarkerGson.INSTANCE.fromJson(reader, MarkerSet.class);
+} catch (IOException ex) {
+    // handle io-exception
+    ex.printStackTrace();
+}
+```
+
+This uses the [Gson](https://github.com/google/gson) Library which is included in BlueMap and BlueMapAPI (and Minecraft). 
+With Gson you can do much more than just loading and saving those markersets. The MarkerGson class just provides you with a Gson-Instance that has
+all necessary (de)serializers pre-registered. So you can use the full power of the Gson-Library if you want.
