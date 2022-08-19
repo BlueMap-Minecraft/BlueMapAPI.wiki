@@ -32,7 +32,7 @@ marker.setMaxDistance(1000);
 ```
 or using the Builder-Pattern:
 ```java
-POIMarker marker = POIMarker.toBuilder()
+POIMarker marker = POIMarker.builder()
     .label("My Marker")
     .position(20, 65, -23)
     .maxDistance(1000)
