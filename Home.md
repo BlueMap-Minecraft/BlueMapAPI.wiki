@@ -41,7 +41,7 @@ POIMarker marker = POIMarker.builder()
 To add this marker to a map, you also need a `MarkerSet` which you can create on the same ways as you would create markers.
 And then you can just add the marker to one or more maps, like this:
 ```java 
-POIMarker marker = POIMarker.toBuilder()
+POIMarker marker = POIMarker.builder()
         .label("My Marker")
         .position(20, 65, -23)
         .maxDistance(1000)
