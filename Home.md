@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.BlueMap-Minecraft:BlueMapAPI:v2.4.0'
+    compileOnly 'com.github.BlueMap-Minecraft:BlueMapAPI:v2.4.0'
 }
 ```
 
@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    implementation ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.4.0")
+    compileOnly ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.4.0")
 }
 ```
 
