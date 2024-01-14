@@ -64,7 +64,7 @@ BlueMapAPI.onDisable(api -> {
 ```
 
 ## Creating Map-Markers
-You can simply create any type of Marker using it's constructor:
+You can simply create any type of Marker using its constructor:
 ```java
 POIMarker marker = new POIMarker("My Marker", new Vector3d(20, 65, -23));
 marker.setMaxDistance(1000);
