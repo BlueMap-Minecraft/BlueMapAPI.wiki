@@ -1,5 +1,5 @@
 ## Preparations
-With Gradle or Maven you can use [JitPack to add BlueMapAPI to your project](https://jitpack.io/#BlueMap-Minecraft/BlueMapAPI).
+With Gradle or Maven you can use [JitPack to add BlueMapAPI to your project and lookup the latest version](https://jitpack.io/#BlueMap-Minecraft/BlueMapAPI). 
 
 **Gradle (groovy):**
 ```groovy
@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.BlueMap-Minecraft:BlueMapAPI:v2.5.1'
+    compileOnly 'com.github.BlueMap-Minecraft:BlueMapAPI:v2.6.2'
 }
 ```
 
@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.5.1")
+    compileOnly ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.6.2")
 }
 ```
 
@@ -35,7 +35,7 @@ dependencies {
 <dependency>
     <groupId>com.github.BlueMap-Minecraft</groupId>
     <artifactId>BlueMapAPI</artifactId>
-    <version>v2.5.1</version>
+    <version>v2.6.2</version>
     <scope>provided</scope>
 </dependency>
 ```
