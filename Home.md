@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.BlueMap-Minecraft:BlueMapAPI:v2.6.2'
+    compileOnly 'com.github.BlueMap-Minecraft:BlueMapAPI:v2.7.0'
 }
 ```
 
@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.6.2")
+    compileOnly ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.7.0")
 }
 ```
 
@@ -35,7 +35,7 @@ dependencies {
 <dependency>
     <groupId>com.github.BlueMap-Minecraft</groupId>
     <artifactId>BlueMapAPI</artifactId>
-    <version>v2.6.2</version>
+    <version>v2.7.0</version>
     <scope>provided</scope>
 </dependency>
 ```
