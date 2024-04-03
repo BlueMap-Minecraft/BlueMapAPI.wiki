@@ -4,22 +4,22 @@ With Gradle or Maven you can use [JitPack to add BlueMapAPI to your project and 
 **Gradle (groovy):**
 ```groovy
 repositories {
-    maven { url 'https://jitpack.io' }
+    maven { url 'https://repo.bluecolored.de/releases' }
 }
 
 dependencies {
-    compileOnly 'com.github.BlueMap-Minecraft:BlueMapAPI:v2.7.0'
+    compileOnly 'de.bluecolored.bluemap:BlueMapAPI:2.7.1'
 }
 ```
 
 **Gradle (kotlin):**
 ```kotlin
 repositories {
-    maven ( "https://jitpack.io" )
+    maven ( "https://repo.bluecolored.de/releases" )
 }
 
 dependencies {
-    compileOnly ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.7.0")
+    compileOnly ("de.bluecolored.bluemap:BlueMapAPI:2.7.1")
 }
 ```
 
@@ -27,21 +27,21 @@ dependencies {
 ```xml
 <repositories>
     <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
+        <id>bluecolored</id>
+        <url>https://repo.bluecolored.de/releases</url>
     </repository>
 </repositories>
 
 <dependency>
-    <groupId>com.github.BlueMap-Minecraft</groupId>
+    <groupId>de.bluecolored.bluemap</groupId>
     <artifactId>BlueMapAPI</artifactId>
-    <version>v2.7.0</version>
+    <version>2.7.1</version>
     <scope>provided</scope>
 </dependency>
 ```
 
 ## API entry-point
-Javadoc: https://bluecolored.de/bluemapapi/latest/
+Javadoc: https://repo.bluecolored.de/javadoc/releases/de/bluecolored/bluemap/BlueMapAPI/latest
 
 The `BlueMapAPI` class has some static methods that will be your entry-point into the API:
 ```java
