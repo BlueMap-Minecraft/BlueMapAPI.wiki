@@ -8,7 +8,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'de.bluecolored.bluemap:BlueMapAPI:2.7.1'
+    compileOnly 'de.bluecolored.bluemap:BlueMapAPI:2.7.2'
 }
 ```
 
@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly ("de.bluecolored.bluemap:BlueMapAPI:2.7.1")
+    compileOnly ("de.bluecolored.bluemap:BlueMapAPI:2.7.2")
 }
 ```
 
@@ -35,7 +35,7 @@ dependencies {
 <dependency>
     <groupId>de.bluecolored.bluemap</groupId>
     <artifactId>BlueMapAPI</artifactId>
-    <version>2.7.1</version>
+    <version>2.7.2</version>
     <scope>provided</scope>
 </dependency>
 ```
