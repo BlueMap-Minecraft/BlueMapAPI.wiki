@@ -73,7 +73,7 @@ or using the Builder-Pattern:
 ```java
 POIMarker marker = POIMarker.builder()
     .label("My Marker")
-    .position(20, 65, -23)
+    .position(20.0, 65.0, -23.0)
     .maxDistance(1000)
     .build();
 ```
@@ -82,7 +82,7 @@ And then you can just add the marker to one or more maps, like this:
 ```java 
 POIMarker marker = POIMarker.builder()
         .label("My Marker")
-        .position(20, 65, -23)
+        .position(20.0, 65.0, -23.0)
         .maxDistance(1000)
         .build();
 
