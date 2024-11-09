@@ -41,7 +41,7 @@ dependencies {
 ```
 
 ## API entry-point
-Javadoc: https://repo.bluecolored.de/javadoc/releases/de/bluecolored/bluemap/BlueMapAPI/latest
+Javadoc: https://repo.bluecolored.de/javadoc/releases/de/bluecolored/bluemap-api/latest
 
 The `BlueMapAPI` class has some static methods that will be your entry-point into the API:
 ```java
