@@ -1,5 +1,5 @@
 ## Preparations
-With Gradle or Maven you can use our [Maven Repository](https://repo.bluecolored.de/#/releases/de/bluecolored/bluemap/BlueMapAPI) to add BlueMapAPI to your project and lookup the latest version. 
+With Gradle or Maven you can use our [Maven Repository](https://repo.bluecolored.de/#/releases/de/bluecolored/bluemap-api) to add BlueMapAPI to your project and lookup the latest version. 
 
 **Gradle (groovy):**
 ```groovy
