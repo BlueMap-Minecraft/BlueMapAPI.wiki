@@ -68,14 +68,14 @@ BlueMapAPI.onDisable(api -> {
 ## Creating Map-Markers
 You can simply create any type of Marker using its constructor:
 ```java
-POIMarker marker = new POIMarker("My Marker", new Vector3d(20, 65, -23));
+POIMarker marker = new POIMarker("My Marker", new Vector3d(20.0, 65.0, -23.0));
 marker.setMaxDistance(1000);
 ```
 or using the Builder-Pattern:
 ```java
 POIMarker marker = POIMarker.builder()
     .label("My Marker")
-    .position(20.0, 65.0, -23.0)
+    .position(new Vector3d(20.0, 65.0, -23.0))
     .maxDistance(1000)
     .build();
 ```
@@ -84,7 +84,7 @@ And then you can just add the marker to one or more maps, like this:
 ```java 
 POIMarker marker = POIMarker.builder()
         .label("My Marker")
-        .position(20.0, 65.0, -23.0)
+        .position(new Vector3d(20.0, 65.0, -23.0))
         .maxDistance(1000)
         .build();
 
@@ -132,5 +132,4 @@ try (FileReader reader = new FileReader("marker-file.json")) {
 ```
 
 This uses the [Gson](https://github.com/google/gson) Library which is included in BlueMap and BlueMapAPI (and Minecraft). 
-With Gson you can do much more than just loading and saving those markersets. The MarkerGson class just provides you with a Gson-Instance that has
-all necessary (de)serializers pre-registered. So you can use the full power of the Gson-Library if you want.
+With Gson you can do much more than just loading and saving those markersets. The MarkerGson class just provides you with a Gson-Instance that has all necessary (de)serializers pre-registered. So you can use the full power of the Gson-Library if you want.
