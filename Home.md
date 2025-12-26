@@ -40,6 +40,8 @@ dependencies {
 </dependency>
 ```
 
+Make sure your dependency is `compileOnly` or `<scope>provided</scope>`!
+
 ## API entry-point
 Javadoc: https://repo.bluecolored.de/javadoc/releases/de/bluecolored/bluemap-api/latest
 
